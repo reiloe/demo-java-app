@@ -1,0 +1,15 @@
+stages:
+  - name: Build
+    steps:
+      - name: Compile
+        run: mvn -B clean compile
+
+  - name: Test
+    steps:
+      - name: Unit Tests
+        run: mvn -B test
+
+  - name: Package
+    steps:
+      - name: Build Artifact
+        run: mvn -B package -DskipTests
